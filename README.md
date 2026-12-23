@@ -1,5 +1,7 @@
 # UK RETAIL DATA PIPELINE: REVENUE LEAKAGE & ANOMALY DETECTION
 
+> **Freelance Project**
+
 ## 📋 PROJECT OVERVIEW
 Led a 3-person collaborative team to audit a large-scale dataset of 541,000+ transactions from a UK-based retailer. The project focused on transforming raw, messy transaction logs into a high-integrity financial model to identify "Revenue Leakage", the delta between potential gross sales and actual retained revenue.
 
@@ -42,22 +44,19 @@ X = Daily Return Volume
 
 ## 📂 REPOSITORY STRUCTURE
 
-- `📂 sql_scripts.sql`: A comprehensive master script consolidating the end-to-end engineering logic.
-  
--- `01_ELT_Cleaning_Pipeline.sql`: The Foundation. Handles multi-format timestamp parsing and data integrity checks.  
-> Implemented a recursive COALESCE parsing strategy to resolve 5+ inconsistent date/time formats common in Excel-exported retail logs.
-
--- `02_Revenue_and_RFM_Modeling.sql`: The Business Logic. Segments customers and calculates the "Leakage" metrics.
-
--- `03_Statistical_Anomaly_Detection.sql`: The Math. Implements a 30-day rolling window Z-Score to flag financial outliers.
-
--- `04_Retention_Cohort_Analysis.sql`: The Strategy. Tracks the 12-month lifecycle and churn patterns.
-
-- `📂 dev_and_research/`: Contains raw scratchpad scripts and initial exploratory queries used during the R&D phase of the audit.
+- `sql_scripts/`: The end-to-end BigQuery SQL pipeline, run in order:
+  - `01_ELT_Cleaning_Pipeline.sql`: The Foundation. Handles multi-format timestamp parsing and data integrity checks.
+    > Implemented a recursive COALESCE parsing strategy to resolve 5+ inconsistent date/time formats common in Excel-exported retail logs.
+  - `02_Revenue_and_RFM_Modeling.sql`: The Business Logic. Segments customers and calculates the "Leakage" metrics.
+  - `03_Statistical_Anomaly_Detection.sql`: The Math. Implements a 30-day rolling window Z-Score to flag financial outliers.
+  - `04_Retention_Cohort_Analysis.sql`: The Strategy. Tracks the 12-month lifecycle and churn patterns.
+- `dev_and_research/`: Contains raw scratchpad scripts and initial exploratory queries used during the R&D phase of the audit (`full_audit_scratchpad.sql`).
+- `Visuals/`: Output charts (daily return anomalies, Sleeping Whales, cohort retention).
+- `Online_Retail_Raw_Data.xlsx`: Raw UCI Online Retail dataset.
 
 ---
 
-## 📊 Cohort Retention Output</span>
+## 📊 Cohort Retention Output
 
 <img width="1458" height="799" alt="3  Cohort Retention" src="https://github.com/user-attachments/assets/9d1d298d-8102-4e93-92ae-7c63e5f0d66b" />
 
